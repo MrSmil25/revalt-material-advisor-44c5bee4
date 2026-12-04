@@ -11,8 +11,9 @@ export function Sticker({ label, rotate = -4, className = "" }: { label: Sticker
     <motion.span
       className={`inline-block rounded-full border-2 border-ink px-3 py-1 text-label font-extrabold text-ink ${orange ? "bg-orange" : "bg-lime"} ${className}`}
       style={{ boxShadow: "0 0 0 4px #fff, 0 6px 14px rgba(15,36,25,0.18)" }}
-      initial={reduce ? { opacity: 0, rotate: r } : { scale: 1.4, rotate: r + 2, opacity: 0 }}
-      animate={reduce ? { opacity: 1, rotate: r } : { scale: 1, rotate: r, opacity: 1 }}
+      // No scale in initial: it is server-rendered before reduced motion is known.
+      initial={{ opacity: 0, rotate: r }}
+      animate={reduce ? { opacity: 1, rotate: r } : { opacity: 1, scale: [1.4, 1], rotate: [r + 2, r] }}
       transition={{ duration: reduce ? 0.3 : 0.35, ease: "easeOut" }}
     >
       {label}
