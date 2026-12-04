@@ -10,33 +10,180 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AkunRouteImport } from './routes/akun'
+import { Route as RiwayatRouteImport } from './routes/riwayat'
+import { Route as SampelRouteImport } from './routes/sampel'
+import { Route as AdvisorIndexRouteImport } from './routes/advisor.index'
+import { Route as AdvisorHasilRouteImport } from './routes/advisor.hasil'
+import { Route as JejakRVTB0007RouteImport } from './routes/jejak.RVT-B-0007'
+import { Route as PenawaranRVTQ0142RouteImport } from './routes/penawaran.RVT-Q-0142'
+import { Route as PenawaranMintaRouteImport } from './routes/penawaran.minta'
+import { Route as PesananRVTPO0031RouteImport } from './routes/pesanan.RVT-PO-0031'
+import { Route as PoRVTPO0031BayarRouteImport } from './routes/po.RVT-PO-0031.bayar'
+import { Route as PoRVTPO0031SuksesRouteImport } from './routes/po.RVT-PO-0031.sukses'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AkunRoute = AkunRouteImport.update({
+  id: '/akun',
+  path: '/akun',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiwayatRoute = RiwayatRouteImport.update({
+  id: '/riwayat',
+  path: '/riwayat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SampelRoute = SampelRouteImport.update({
+  id: '/sampel',
+  path: '/sampel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdvisorIndexRoute = AdvisorIndexRouteImport.update({
+  id: '/advisor/',
+  path: '/advisor/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdvisorHasilRoute = AdvisorHasilRouteImport.update({
+  id: '/advisor/hasil',
+  path: '/advisor/hasil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JejakRVTB0007Route = JejakRVTB0007RouteImport.update({
+  id: '/jejak/RVT-B-0007',
+  path: '/jejak/RVT-B-0007',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PenawaranRVTQ0142Route = PenawaranRVTQ0142RouteImport.update({
+  id: '/penawaran/RVT-Q-0142',
+  path: '/penawaran/RVT-Q-0142',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PenawaranMintaRoute = PenawaranMintaRouteImport.update({
+  id: '/penawaran/minta',
+  path: '/penawaran/minta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PesananRVTPO0031Route = PesananRVTPO0031RouteImport.update({
+  id: '/pesanan/RVT-PO-0031',
+  path: '/pesanan/RVT-PO-0031',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoRVTPO0031BayarRoute = PoRVTPO0031BayarRouteImport.update({
+  id: '/po/RVT-PO-0031/bayar',
+  path: '/po/RVT-PO-0031/bayar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoRVTPO0031SuksesRoute = PoRVTPO0031SuksesRouteImport.update({
+  id: '/po/RVT-PO-0031/sukses',
+  path: '/po/RVT-PO-0031/sukses',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/akun': typeof AkunRoute
+  '/riwayat': typeof RiwayatRoute
+  '/sampel': typeof SampelRoute
+  '/advisor/hasil': typeof AdvisorHasilRoute
+  '/jejak/RVT-B-0007': typeof JejakRVTB0007Route
+  '/penawaran/RVT-Q-0142': typeof PenawaranRVTQ0142Route
+  '/penawaran/minta': typeof PenawaranMintaRoute
+  '/pesanan/RVT-PO-0031': typeof PesananRVTPO0031Route
+  '/advisor/': typeof AdvisorIndexRoute
+  '/po/RVT-PO-0031/bayar': typeof PoRVTPO0031BayarRoute
+  '/po/RVT-PO-0031/sukses': typeof PoRVTPO0031SuksesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/akun': typeof AkunRoute
+  '/riwayat': typeof RiwayatRoute
+  '/sampel': typeof SampelRoute
+  '/advisor/hasil': typeof AdvisorHasilRoute
+  '/jejak/RVT-B-0007': typeof JejakRVTB0007Route
+  '/penawaran/RVT-Q-0142': typeof PenawaranRVTQ0142Route
+  '/penawaran/minta': typeof PenawaranMintaRoute
+  '/pesanan/RVT-PO-0031': typeof PesananRVTPO0031Route
+  '/advisor': typeof AdvisorIndexRoute
+  '/po/RVT-PO-0031/bayar': typeof PoRVTPO0031BayarRoute
+  '/po/RVT-PO-0031/sukses': typeof PoRVTPO0031SuksesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/akun': typeof AkunRoute
+  '/riwayat': typeof RiwayatRoute
+  '/sampel': typeof SampelRoute
+  '/advisor/hasil': typeof AdvisorHasilRoute
+  '/jejak/RVT-B-0007': typeof JejakRVTB0007Route
+  '/penawaran/RVT-Q-0142': typeof PenawaranRVTQ0142Route
+  '/penawaran/minta': typeof PenawaranMintaRoute
+  '/pesanan/RVT-PO-0031': typeof PesananRVTPO0031Route
+  '/advisor/': typeof AdvisorIndexRoute
+  '/po/RVT-PO-0031/bayar': typeof PoRVTPO0031BayarRoute
+  '/po/RVT-PO-0031/sukses': typeof PoRVTPO0031SuksesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/akun'
+    | '/riwayat'
+    | '/sampel'
+    | '/advisor/hasil'
+    | '/jejak/RVT-B-0007'
+    | '/penawaran/RVT-Q-0142'
+    | '/penawaran/minta'
+    | '/pesanan/RVT-PO-0031'
+    | '/advisor/'
+    | '/po/RVT-PO-0031/bayar'
+    | '/po/RVT-PO-0031/sukses'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/akun'
+    | '/riwayat'
+    | '/sampel'
+    | '/advisor/hasil'
+    | '/jejak/RVT-B-0007'
+    | '/penawaran/RVT-Q-0142'
+    | '/penawaran/minta'
+    | '/pesanan/RVT-PO-0031'
+    | '/advisor'
+    | '/po/RVT-PO-0031/bayar'
+    | '/po/RVT-PO-0031/sukses'
+  id:
+    | '__root__'
+    | '/'
+    | '/akun'
+    | '/riwayat'
+    | '/sampel'
+    | '/advisor/hasil'
+    | '/jejak/RVT-B-0007'
+    | '/penawaran/RVT-Q-0142'
+    | '/penawaran/minta'
+    | '/pesanan/RVT-PO-0031'
+    | '/advisor/'
+    | '/po/RVT-PO-0031/bayar'
+    | '/po/RVT-PO-0031/sukses'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AkunRoute: typeof AkunRoute
+  RiwayatRoute: typeof RiwayatRoute
+  SampelRoute: typeof SampelRoute
+  AdvisorHasilRoute: typeof AdvisorHasilRoute
+  JejakRVTB0007Route: typeof JejakRVTB0007Route
+  PenawaranRVTQ0142Route: typeof PenawaranRVTQ0142Route
+  PenawaranMintaRoute: typeof PenawaranMintaRoute
+  PesananRVTPO0031Route: typeof PesananRVTPO0031Route
+  AdvisorIndexRoute: typeof AdvisorIndexRoute
+  PoRVTPO0031BayarRoute: typeof PoRVTPO0031BayarRoute
+  PoRVTPO0031SuksesRoute: typeof PoRVTPO0031SuksesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +195,99 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/akun': {
+      id: '/akun'
+      path: '/akun'
+      fullPath: '/akun'
+      preLoaderRoute: typeof AkunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/riwayat': {
+      id: '/riwayat'
+      path: '/riwayat'
+      fullPath: '/riwayat'
+      preLoaderRoute: typeof RiwayatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sampel': {
+      id: '/sampel'
+      path: '/sampel'
+      fullPath: '/sampel'
+      preLoaderRoute: typeof SampelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/advisor/': {
+      id: '/advisor/'
+      path: '/advisor'
+      fullPath: '/advisor/'
+      preLoaderRoute: typeof AdvisorIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/advisor/hasil': {
+      id: '/advisor/hasil'
+      path: '/advisor/hasil'
+      fullPath: '/advisor/hasil'
+      preLoaderRoute: typeof AdvisorHasilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jejak/RVT-B-0007': {
+      id: '/jejak/RVT-B-0007'
+      path: '/jejak/RVT-B-0007'
+      fullPath: '/jejak/RVT-B-0007'
+      preLoaderRoute: typeof JejakRVTB0007RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/penawaran/RVT-Q-0142': {
+      id: '/penawaran/RVT-Q-0142'
+      path: '/penawaran/RVT-Q-0142'
+      fullPath: '/penawaran/RVT-Q-0142'
+      preLoaderRoute: typeof PenawaranRVTQ0142RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/penawaran/minta': {
+      id: '/penawaran/minta'
+      path: '/penawaran/minta'
+      fullPath: '/penawaran/minta'
+      preLoaderRoute: typeof PenawaranMintaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pesanan/RVT-PO-0031': {
+      id: '/pesanan/RVT-PO-0031'
+      path: '/pesanan/RVT-PO-0031'
+      fullPath: '/pesanan/RVT-PO-0031'
+      preLoaderRoute: typeof PesananRVTPO0031RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/po/RVT-PO-0031/bayar': {
+      id: '/po/RVT-PO-0031/bayar'
+      path: '/po/RVT-PO-0031/bayar'
+      fullPath: '/po/RVT-PO-0031/bayar'
+      preLoaderRoute: typeof PoRVTPO0031BayarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/po/RVT-PO-0031/sukses': {
+      id: '/po/RVT-PO-0031/sukses'
+      path: '/po/RVT-PO-0031/sukses'
+      fullPath: '/po/RVT-PO-0031/sukses'
+      preLoaderRoute: typeof PoRVTPO0031SuksesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AkunRoute: AkunRoute,
+  RiwayatRoute: RiwayatRoute,
+  SampelRoute: SampelRoute,
+  AdvisorHasilRoute: AdvisorHasilRoute,
+  JejakRVTB0007Route: JejakRVTB0007Route,
+  PenawaranRVTQ0142Route: PenawaranRVTQ0142Route,
+  PenawaranMintaRoute: PenawaranMintaRoute,
+  PesananRVTPO0031Route: PesananRVTPO0031Route,
+  AdvisorIndexRoute: AdvisorIndexRoute,
+  PoRVTPO0031BayarRoute: PoRVTPO0031BayarRoute,
+  PoRVTPO0031SuksesRoute: PoRVTPO0031SuksesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

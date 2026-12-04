@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All prototype sample data lives in src/data/sample.ts with types mirroring future tables — one place to swap for a real backend later.
+- Pricing/quantity formulas are pure functions in src/lib/calc.ts, covered by src/test/calc.test.ts — figures must match the brief exactly.
+- `motion` (motion/react) is the only animation library; honour useReducedMotion (fades only, no counting).
+- Shared Revalt UI lives in src/components/revalt; app shell (phone frame, 9:41 status row, chip, nav) is PhoneShell, used in __root.tsx.
