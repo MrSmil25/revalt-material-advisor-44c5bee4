@@ -21,7 +21,11 @@ export interface Estimate {
 }
 
 export function calcEstimate(areaM2: number): Estimate {
-  const sheets = calcSheets(areaM2);
+  return calcFromSheets(calcSheets(areaM2));
+}
+
+/** Same money/weight formulas for a fixed sheet count (reorder). */
+export function calcFromSheets(sheets: number): Estimate {
   const subtotal = sheets * SHEET_PRICE;
   const ppn = Math.round(subtotal * (11 / 12) * 0.12);
   const total = subtotal + ppn;

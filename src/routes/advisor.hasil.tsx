@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Minus, Plus } from "lucide-react";
 import { useState } from "react";
 import { MascotSlot } from "../components/revalt/MascotSlot";
 import { CountUp, Reveal } from "../components/revalt/Motion";
 import { PageTitle } from "../components/revalt/PageTitle";
-import { calcEstimate, SHEET_AREA_M2, SHEET_WEIGHT_KG, WASTE_FACTOR } from "../lib/calc";
+import { calcEstimate, calcFromSheets, SHEET_AREA_M2, SHEET_WEIGHT_KG, WASTE_FACTOR } from "../lib/calc";
 import { formatDecimal, formatRupiah } from "../lib/format";
 
-interface HasilSearch { area: number; app: string; type?: string; city?: string; month?: string }
+interface HasilSearch { area: number; app: string; type?: string; city?: string; month?: string; reorder?: string; qty?: number }
 
 export const Route = createFileRoute("/advisor/hasil")({
   validateSearch: (s: Record<string, unknown>): HasilSearch => {
@@ -15,6 +15,8 @@ export const Route = createFileRoute("/advisor/hasil")({
     if (typeof s["type"] === "string") out.type = s["type"];
     if (typeof s["city"] === "string") out.city = s["city"];
     if (typeof s["month"] === "string") out.month = s["month"];
+    if (typeof s["reorder"] === "string") out.reorder = s["reorder"];
+    if (Number(s["qty"]) >= 1) out.qty = Math.floor(Number(s["qty"]));
     return out;
   },
   head: () => ({
@@ -31,8 +33,9 @@ export const Route = createFileRoute("/advisor/hasil")({
 });
 
 function Hasil() {
-  const { area, city } = Route.useSearch();
-  const est = calcEstimate(area);
+  const { area, city, app, type, reorder, qty: initialQty } = Route.useSearch();
+  const [qty, setQty] = useState(initialQty ?? 1);
+  const est = reorder ? calcFromSheets(qty) : calcEstimate(area);
   const raw = (area / SHEET_AREA_M2) * WASTE_FACTOR;
   const [open, setOpen] = useState(false);
   const fmtArea = Number.isInteger(area) ? String(area) : formatDecimal(area);
@@ -41,10 +44,27 @@ function Hasil() {
     <div className="flex flex-col gap-4">
       <PageTitle>Hasil</PageTitle>
 
+      {reorder && (
+        <Reveal index={0} className="flex flex-col gap-3">
+          <p className="rounded-2xl bg-lime px-4 py-3 text-body text-ink">Spesifikasi sama dengan {reorder}. Atur jumlahnya.</p>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl bg-card p-4 shadow-card">
+            <div className="min-w-0">
+              <p className="text-label text-revalt">{[type, app].filter(Boolean).join(" · ")}</p>
+              <label htmlFor="qty" className="text-body font-bold text-ink">Jumlah lembar</label>
+            </div>
+            <div className="flex items-center gap-2">
+              <button type="button" aria-label="Kurangi" disabled={qty <= 1} onClick={() => setQty((q) => Math.max(1, q - 1))} className="flex size-11 items-center justify-center rounded-full border-2 border-ink text-ink disabled:opacity-40"><Minus className="size-5" strokeWidth={2} /></button>
+              <input id="qty" type="number" inputMode="numeric" min={1} step={1} value={qty} onChange={(e) => setQty(Math.max(1, Math.floor(Number(e.target.value)) || 1))} className="h-11 w-16 rounded-xl border-2 border-ink text-center text-body font-bold text-ink" />
+              <button type="button" aria-label="Tambah" onClick={() => setQty((q) => q + 1)} className="flex size-11 items-center justify-center rounded-full border-2 border-ink text-ink"><Plus className="size-5" strokeWidth={2} /></button>
+            </div>
+          </div>
+        </Reveal>
+      )}
+
       <Reveal index={0}>
         <section className="relative flex rounded-3xl bg-deep p-5 shadow-card">
           <div className="w-[60%]">
-            <p className="text-hero text-lime"><CountUp value={est.sheets} format={(n) => Math.round(n).toString()} /></p>
+            <p className="text-hero text-lime">{reorder ? est.sheets : <CountUp value={est.sheets} format={(n) => Math.round(n).toString()} />}</p>
             <p className="text-label text-white">lembar</p>
           </div>
           <div className="w-[40%]"><MascotSlot alt="Papan sedang berpikir" className="h-full w-full object-contain" /></div>
@@ -62,6 +82,15 @@ function Hasil() {
         </div>
       </Reveal>
 
+      {reorder && (
+        <div className="flex flex-col gap-1 rounded-2xl bg-card p-4 text-body text-ink shadow-card">
+          <p className="grid grid-cols-[minmax(0,1fr)_auto]"><span>Subtotal</span><span className="font-bold">{formatRupiah(est.subtotal)}</span></p>
+          <p className="grid grid-cols-[minmax(0,1fr)_auto]"><span>PPN</span><span className="font-bold">{formatRupiah(est.ppn)}</span></p>
+          <p className="grid grid-cols-[minmax(0,1fr)_auto]"><span>Total</span><span className="font-bold">{formatRupiah(est.total)}</span></p>
+          <p className="grid grid-cols-[minmax(0,1fr)_auto]"><span>Uang muka 50%</span><span className="font-bold">{formatRupiah(est.downPayment)}</span></p>
+        </div>
+      )}
+
       {(city ?? "Medan") === "Medan" && (
         <Reveal index={2}>
           <p className="rounded-2xl bg-card px-4 py-3 text-body text-ink shadow-card">
@@ -70,7 +99,7 @@ function Hasil() {
         </Reveal>
       )}
 
-      <Reveal index={3}>
+      {!reorder && <Reveal index={3}>
         <div className="rounded-2xl bg-card shadow-card">
           <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="flex min-h-11 w-full items-center justify-between rounded-2xl px-4 py-3 text-label font-extrabold text-ink">
             Lihat rumus
@@ -83,7 +112,7 @@ function Hasil() {
             </div>
           )}
         </div>
-      </Reveal>
+      </Reveal>}
 
       <Reveal index={4} className="flex flex-col gap-3">
         <p className="rounded-2xl bg-pale p-4 text-body text-ink">

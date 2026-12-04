@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calcEstimate } from "../lib/calc";
+import { calcEstimate, calcFromSheets } from "../lib/calc";
 import { formatDate, formatDecimal, formatRupiah } from "../lib/format";
 
 describe("Revalt estimate for 280 m²", () => {
@@ -25,4 +25,11 @@ describe("calc self-check", () => {
     console.log(JSON.stringify(r.results));
     expect(r.pass).toBe(true);
   });
+});
+
+describe("Reorder 60 lembar", () => {
+  const e = calcFromSheets(60);
+  it("subtotal", () => expect(formatRupiah(e.subtotal)).toBe("Rp16.500.000"));
+  it("ppn", () => expect(formatRupiah(e.ppn)).toBe("Rp1.815.000"));
+  it("total", () => expect(formatRupiah(e.total)).toBe("Rp18.315.000"));
 });

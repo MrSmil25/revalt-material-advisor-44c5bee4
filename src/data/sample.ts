@@ -71,3 +71,12 @@ export const tracker_sample = {
 };
 
 export const SAMPLE_VA_NUMBER = "8808 0031 0000 0142";
+
+/** Order history (sample). Mirrors orders joined with projects. */
+export interface OrderHistoryItem { order_id: string; project_name: string; city: string; sheets: number; application: string; project_type: string; paid: boolean }
+export const order_history: OrderHistoryItem[] = [
+  { order_id: "RVT-PO-0031", project_name: "Ruko 3 lantai", city: "Medan", sheets: 102, application: "Partisi basah", project_type: "Ruko", paid: true },
+  { order_id: "RVT-PO-0024", project_name: "Kafe", city: "Medan", sheets: 48, application: "Partisi basah", project_type: "Kafe", paid: true },
+];
+
+export const SAMPLE_JEJAK_LINK = "https://revalt.example/jejak/RVT-B-0007";
